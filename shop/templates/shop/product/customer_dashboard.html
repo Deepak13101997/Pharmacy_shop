@@ -1,0 +1,29 @@
+{% extends 'shop/layouts/main.html' %}
+{% block title %}
+Products
+{% endblock title %}
+
+{% block content %}
+<div class="row">
+    <div class="container" style="margin-top: 80px;">
+        <h3>All Shops Products</h3>
+        {% for p in products %}
+        <div class="col-md-3">
+            <div class="card mb-3 my-5">
+                <img src="{{ p.product_image.url }}" height="150px" class="card-img-top">
+                <div class="card-body">
+                    <h5>{{ p.name }}</h5>
+                    <p>₹{{ p.selling_price }}</p>
+                    <p>Shop: {{ p.vendor.username }}</p>
+
+                    <a href="{% url 'add_to_cart' p.id %}" class="btn btn-warning">
+                        Add to Cart
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

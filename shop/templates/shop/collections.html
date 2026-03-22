@@ -1,0 +1,33 @@
+{% extends 'shop/layouts/main.html' %}
+{% block title %}
+register page
+{% endblock title %}
+
+{% block content %}
+<section class="bg-light py-4 my-5">
+     <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h4 class="mb-3">Categories</h4>
+                <hr style="border-color: #c3c6c7;">
+                {% include 'shop/inc/massage.html' %}
+            </div>
+
+            {% for item in Category %}
+            <div class="col-md-4 col-lg-3">
+                <div class="card my-3">
+                    <img src="{{item.image.url}}" class="card-img-top" height="200px" width="100px" alt="Categories">
+                    <a href="{% url 'collections' item.name %}">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">{{item.name}}</h5>
+                    </div>
+                    </a>  
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+     </div>
+</section>
+    
+{% endblock content %}

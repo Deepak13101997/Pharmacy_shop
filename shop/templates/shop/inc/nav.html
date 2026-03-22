@@ -1,0 +1,77 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <i class="fa-thin fa-dharmachakra"></i> Pharmacy
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'home' %}">
+            <i class="fa fa-home"></i> Home
+          </a>
+        </li>
+
+      {% if request.user.is_authenticated %}
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">
+            <i class="fa fa-user"></i> {{ request.user }}
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'collections' %}">
+            <i class="fa fa-cubes"></i> Collections
+          </a>
+        </li>
+
+          {% if request.user.user_type == 'owner' %}
+           <li class="nav-item">
+            <select class="form-select"onchange="if(this.value) window.location.href=this.value;">
+              <option value="">shop Product Details</option>
+              <option value="{% url 'add_product' %}">Add Product</option>
+              <option value="{% url 'owner_dashboard' %}">Owner Dashboard</option>
+            </select>
+           </li>
+          {% else %}
+
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'cart' %}">
+                <i class="fa fa-shopping-cart"></i> Cart
+              </a>
+            </li>
+
+          {% endif %}
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'logout' %}">
+            <i class="fa fa-sign-out"></i> Logout
+          </a>
+        </li>
+
+      {% else %}
+
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'login' %}">
+              <i class="fa fa-sign-in"></i> Login
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'register' %}">
+              <i class="fa fa-users"></i> Register
+            </a>
+          </li>
+
+      {% endif %}
+
+      </ul>
+    </div>
+  </div>
+</nav>
